@@ -16,18 +16,9 @@ export type Hero = {
     actions?: Link[];
 };
 
-export type SubscribeForm = {
-    action: string;
-    emailFieldName?: string;
-    hiddenFields?: { name: string; value: string }[];
-    honeypotFieldName?: string;
-};
-
-export type Subscribe = {
-    enabled?: boolean;
-    title?: string;
-    text?: string;
-    form?: SubscribeForm;
+export type SkillGroup = {
+    title: string;
+    items: string[];
 };
 
 export type SiteConfig = {
@@ -41,7 +32,6 @@ export type SiteConfig = {
     footerNavLinks?: Link[];
     socialLinks?: Link[];
     hero?: Hero;
-    subscribe?: Subscribe;
-    postsPerPage?: number;
+    skills?: SkillGroup[];
     projectsPerPage?: number;
 };

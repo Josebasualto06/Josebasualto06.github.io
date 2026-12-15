@@ -1,14 +1,17 @@
 ---
-title: Get in touch
+title: Contacto
 seo:
-  title: Contact
-  description: Get in touch through email or social media! Let me know how I can help.
+  title: Contacto
+  description: Ponte en contacto con José Basualto para proyectos de ciencia de datos, machine learning o IA.
 ---
 
-Thank you for reaching out! Whether you have a question, a suggestion, or just want to share your thoughts, I'm all ears. Feel free to get in touch through any of the methods below:
+¿Tienes un proyecto, una oportunidad laboral o una pregunta sobre mi trabajo? Me encantará conversar.
 
-_Email:_
-Feel free to drop me an email at [example@example.com](mailto:example@example.com), and I'll do my best to respond as soon as possible.
+_GitHub:_
+Revisa mi código y mis proyectos en [github.com/Josebasualto06](https://github.com/Josebasualto06).
 
-_Social Media:_
-Connect with me on social media as well. Find me on [Twitter](https://twitter.com) or [LinkedIn](https://www.linkedin.com/).
+_Correo:_
+Escríbeme a [basualto.jose008@gmail.com](mailto:basualto.jose008@gmail.com) y te responderé lo antes posible.
+
+_LinkedIn:_
+Conecta conmigo en [LinkedIn](https://www.linkedin.com/in/josebasualto06/).

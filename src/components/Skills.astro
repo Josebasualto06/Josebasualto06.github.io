@@ -1,0 +1,25 @@
+---
+import type { SkillGroup } from '../types';
+
+type Props = { skills?: SkillGroup[]; class?: string };
+
+const { skills = [], class: className } = Astro.props;
+---
+
+{skills.length > 0 && (
+    <section class:list={['mb-16 sm:mb-24', className]}>
+        <h2 class="mb-10 font-serif text-xl italic sm:mb-12 sm:text-2xl">Habilidades</h2>
+        <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {skills.map((group) => (
+                <div>
+                    <h3 class="mb-3 font-serif text-lg leading-tight font-medium">{group.title}</h3>
+                    <ul class="flex flex-wrap gap-2">
+                        {group.items.map((item) => (
+                            <li class="border-main rounded-full border border-dashed px-3 py-1 text-sm leading-tight">{item}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    </section>
+)}
