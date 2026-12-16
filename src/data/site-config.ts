@@ -69,7 +69,7 @@ const siteConfig: SiteConfig = {
         { title: 'Deep Learning y Redes Neuronales', items: ['PyTorch', 'TensorFlow', 'Redes neuronales', 'CNN', 'RNN', 'Redes de atención sobre grafos', 'Aprendizaje por imitación', 'Reinforcement Learning'] },
         { title: 'IA Generativa, LLMs y RAG', items: ['LLMs', 'RAG híbrido', 'Agentes con LLM', 'LangChain', 'Embeddings', 'BM25 y reranking', 'ChromaDB', 'Transformers', 'RAGAS', 'LLMs locales (Ollama)', 'NLP'] },
         { title: 'Datos y Bases de Datos', items: ['Pandas', 'NumPy', 'DuckDB', 'PostgreSQL', 'SQLite', 'Supabase', 'Modelado relacional', 'Pipelines ETL', 'Big Data'] },
-        { title: 'Visualización y Dashboards', items: ['Matplotlib', 'Seaborn', 'Plotly', 'Streamlit', 'Dashboards interactivos'] },
+        { title: 'Visualización y Dashboards', items: ['Matplotlib', 'Seaborn', 'Plotly', 'Dash', 'Streamlit', 'Dashboards interactivos'] },
         { title: 'Optimización', items: ['Metaheurísticas', 'VNS / VND / ILS', 'Búsqueda tabú', 'Programación lineal y no lineal', 'Optimización combinatoria'] },
         { title: 'Desarrollo y Herramientas', items: ['Git', 'GitHub', 'Docker', 'FastAPI', 'Flask', 'Next.js', 'Vercel', 'Jupyter', 'LaTeX'] }
     ],
