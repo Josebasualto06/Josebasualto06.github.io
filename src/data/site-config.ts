@@ -20,10 +20,10 @@ const siteConfig: SiteConfig = {
 
     // ✏️ Tu nombre y la línea que aparece debajo, junto a la foto.
     title: 'José Basualto',
-    subtitle: 'Ciencia de Datos, Machine Learning & IA aplicada a salud',
+    subtitle: 'Ciencia de Datos · Big Data · Machine Learning · IA Explicable · LLMs y RAG',
 
     // Texto que muestra Google y las redes sociales al compartir el link.
-    description: 'Portafolio de José Basualto: ciencia de datos, machine learning e IA aplicada a problemas reales de salud.',
+    description: 'Portafolio de José Basualto, Ingeniero Civil en Ciencia de Datos (PUCV): big data, machine learning, IA explicable, LLMs, RAG y optimización.',
 
     // Menú superior.
     headerNavLinks: [
@@ -47,11 +47,11 @@ const siteConfig: SiteConfig = {
         title: 'Hola, soy José Basualto',
         text:
             'Soy egresado de Ingeniería Civil en Ciencia de Datos de la Pontificia Universidad Católica de Valparaíso (PUCV) y Licenciado en Ciencias de la Ingeniería. ' +
-            'Me dedico a la ciencia de datos y al machine learning aplicados a problemas reales, con especial interés en salud. ' +
-            'Trabajo con Python y SQL para construir cohortes a partir de bases de datos clínicas grandes, entrenar y evaluar modelos con rigor estadístico, ' +
+            'Me dedico a la ciencia de datos y al machine learning aplicados a problemas reales, con foco en IA explicable, LLMs y sistemas RAG. ' +
+            'Trabajo con Python y SQL para procesar bases de datos grandes, entrenar y evaluar modelos con rigor estadístico, ' +
             'y explicar sus resultados de forma que otras personas puedan usarlos para decidir.' +
             '\n\n' +
-            'En mi proyecto de título desarrollé un modelo que predice lesiones por presión sacra en adultos mayores hospitalizados en UCI, ' +
+            'Por ejemplo, en mi proyecto de título desarrollé un modelo que predice lesiones por presión sacra en adultos mayores hospitalizados en UCI, ' +
             'usando la base de datos MIMIC-IV, y una capa que traduce las explicaciones del modelo (SHAP) a lenguaje natural con un modelo de lenguaje que corre de forma local.' +
             '\n\n' +
             'Revisa mis proyectos en [GitHub](https://github.com/Josebasualto06) o escríbeme desde la página de [contacto](/contact).',
@@ -63,12 +63,15 @@ const siteConfig: SiteConfig = {
 
     // ✏️ Habilidades: agrega, quita o mueve lo que quieras.
     skills: [
-        { title: 'Lenguajes y Bases de Datos', items: ['Python', 'SQL', 'DuckDB'] },
-        { title: 'Análisis y Visualización', items: ['Pandas', 'NumPy', 'SciPy', 'Matplotlib', 'Jupyter'] },
-        { title: 'Machine Learning', items: ['Scikit-learn', 'XGBoost', 'SHAP', 'Validación cruzada', 'Calibración de modelos'] },
-        { title: 'IA Generativa', items: ['Ollama', 'LLM locales (Gemma 3)', 'Diseño de prompts'] },
-        { title: 'Optimización', items: ['Búsqueda tabú', 'Metaheurísticas'] },
-        { title: 'Herramientas', items: ['Git', 'GitHub', 'LaTeX'] }
+        { title: 'Lenguajes', items: ['Python', 'SQL', 'R', 'TypeScript', 'AMPL'] },
+        { title: 'Ciencia de Datos y Estadística', items: ['Análisis exploratorio de datos', 'Feature engineering', 'Estadística avanzada', 'Series de tiempo', 'Pruebas de hipótesis', 'Bootstrap e intervalos de confianza', 'Validación cruzada', 'Evaluación estadística de modelos'] },
+        { title: 'Machine Learning e IA Explicable', items: ['Scikit-learn', 'XGBoost', 'Random Forest', 'Regresión logística', 'Clustering (K-Means)', 'PCA', 'GridSearchCV', 'SHAP e interpretabilidad', 'Calibración de modelos'] },
+        { title: 'Deep Learning y Redes Neuronales', items: ['PyTorch', 'TensorFlow', 'Redes neuronales', 'CNN', 'RNN', 'Redes de atención sobre grafos', 'Aprendizaje por imitación', 'Reinforcement Learning'] },
+        { title: 'IA Generativa, LLMs y RAG', items: ['LLMs', 'RAG híbrido', 'Agentes con LLM', 'LangChain', 'Embeddings', 'BM25 y reranking', 'ChromaDB', 'Transformers', 'RAGAS', 'LLMs locales (Ollama)', 'NLP'] },
+        { title: 'Datos y Bases de Datos', items: ['Pandas', 'NumPy', 'DuckDB', 'PostgreSQL', 'SQLite', 'Supabase', 'Modelado relacional', 'Pipelines ETL', 'Big Data'] },
+        { title: 'Visualización y Dashboards', items: ['Matplotlib', 'Seaborn', 'Plotly', 'Streamlit', 'Dashboards interactivos'] },
+        { title: 'Optimización', items: ['Metaheurísticas', 'VNS / VND / ILS', 'Búsqueda tabú', 'Programación lineal y no lineal', 'Optimización combinatoria'] },
+        { title: 'Desarrollo y Herramientas', items: ['Git', 'GitHub', 'Docker', 'FastAPI', 'Flask', 'Next.js', 'Vercel', 'Jupyter', 'LaTeX'] }
     ],
 
     projectsPerPage: 8
