@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
-import Constellation from '../components/Constellation.astro';
+import Aurora from '../components/Aurora.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Nav from '../components/Nav.astro';
@@ -29,7 +29,7 @@ const { showHeader = true, ...head } = Astro.props;
         <script is:inline src="/theme-toggle.js"></script>
     </head>
     <body class="bg-main text-main">
-        <Constellation />
+        <Aurora />
         <div class="relative z-[1] flex min-h-screen flex-col px-4 md:px-8">
             <Nav />
             {showHeader && <Header />}

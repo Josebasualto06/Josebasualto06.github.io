@@ -7,6 +7,29 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Azul noche (activo) */
+:root {
+    --text-main: #0f1729;
+    --bg-main: #eef2f8;
+    --bg-muted: #e2e8f2;
+    --border-main: #0f1729;
+    /* Colores del fondo animado "aurora" (src/components/Aurora.astro) */
+    --aurora-1: rgb(96 165 250 / 0.32);
+    --aurora-2: rgb(129 140 248 / 0.28);
+    --aurora-3: rgb(45 212 191 / 0.2);
+}
+html.dark {
+    --text-main: #e6ebf5;
+    --bg-main: #0f1729;
+    --bg-muted: #17213a;
+    --border-main: #e6ebf5;
+    --aurora-1: rgb(37 99 235 / 0.3);
+    --aurora-2: rgb(99 102 241 / 0.24);
+    --aurora-3: rgb(20 184 166 / 0.16);
+}
+
+/* Gris neutro (el que tenías antes) */
+/*
 :root {
     --text-main: #171717;
     --bg-main: #f2f1ec;
@@ -19,6 +42,7 @@ html.dark {
     --bg-muted: #242424;
     --border-main: #f2f1ec;
 }
+*/
 
 /* Cyan */
 /*

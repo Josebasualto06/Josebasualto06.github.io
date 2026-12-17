@@ -1,0 +1,85 @@
+---
+// Fondo animado tipo "aurora": manchas de color difuminadas que se mueven lento.
+// Los colores salen de --aurora-1, --aurora-2 y --aurora-3 en src/styles/global.css,
+// así que cambian solos entre modo claro y oscuro.
+// Para volver a la constelación, cambia <Aurora /> por <Constellation /> en src/layouts/BaseLayout.astro.
+---
+
+<div id="bg-aurora" aria-hidden="true" transition:persist>
+    <span class="aurora-blob aurora-blob-1"></span>
+    <span class="aurora-blob aurora-blob-2"></span>
+    <span class="aurora-blob aurora-blob-3"></span>
+</div>
+
+<style>
+    #bg-aurora {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .aurora-blob {
+        position: absolute;
+        border-radius: 50%;
+        will-change: transform;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
+
+    .aurora-blob-1 {
+        width: 70vmax;
+        height: 70vmax;
+        top: -30vmax;
+        left: -20vmax;
+        background: radial-gradient(closest-side, var(--aurora-1), transparent);
+        animation-name: aurora-drift-1;
+        animation-duration: 32s;
+    }
+
+    .aurora-blob-2 {
+        width: 60vmax;
+        height: 60vmax;
+        top: -15vmax;
+        right: -25vmax;
+        background: radial-gradient(closest-side, var(--aurora-2), transparent);
+        animation-name: aurora-drift-2;
+        animation-duration: 40s;
+    }
+
+    .aurora-blob-3 {
+        width: 55vmax;
+        height: 55vmax;
+        bottom: -30vmax;
+        left: 15vw;
+        background: radial-gradient(closest-side, var(--aurora-3), transparent);
+        animation-name: aurora-drift-3;
+        animation-duration: 36s;
+    }
+
+    @keyframes aurora-drift-1 {
+        to {
+            transform: translate(30vw, 25vh) scale(1.15);
+        }
+    }
+
+    @keyframes aurora-drift-2 {
+        to {
+            transform: translate(-35vw, 35vh) scale(0.9);
+        }
+    }
+
+    @keyframes aurora-drift-3 {
+        to {
+            transform: translate(25vw, -35vh) scale(1.2);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .aurora-blob {
+            animation: none;
+        }
+    }
+</style>
