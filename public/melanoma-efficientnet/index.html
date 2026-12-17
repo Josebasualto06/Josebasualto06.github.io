@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Detecta melanoma o detecta JPEG? · Auditoría de un clasificador</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🔍%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Demo interactiva: un clasificador de melanoma con F1 = 0,9988 que en realidad aprendió a detectar compresión JPEG.">
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --ink: #191919; --ink-2: #555b66; --line: #e3e6ea;
+    --track: #edf0f3; --accent: #257de0; --accent-ink: #1757ac; --warn-bg: #fff6e5; --warn-line: #f2c46b;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121315; --surface: #1c1d20; --ink: #efefef; --ink-2: #a5a9b0; --line: #2e3035;
+      --track: #2a2c31; --accent: #338ced; --accent-ink: #84b9f3; --warn-bg: #2a2416; --warn-line: #7a5f22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 56px; }
+  .eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; margin: 0 0 8px; }
+  h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .lead { font-size: 18px; color: var(--ink-2); max-width: 760px; margin: 0 0 28px; }
+  .lead strong { color: var(--ink); }
+  section.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  .hint { color: var(--ink-2); font-size: 14px; margin: 0 0 16px; }
+  .picker { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .thumb { padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; overflow: hidden; line-height: 0; }
+  .thumb img { width: 104px; height: 78px; object-fit: cover; display: block; }
+  .thumb[aria-pressed="true"] { border-color: var(--accent); }
+  .thumb:focus-visible, .upload:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .upload { display: inline-flex; align-items: center; gap: 8px; height: 82px; padding: 0 18px; border: 1.5px dashed var(--line);
+    border-radius: 10px; color: var(--ink-2); cursor: pointer; font-size: 14px; }
+  .upload:hover { border-color: var(--accent); color: var(--ink); }
+  .upload input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .panel h3 { font-size: 15px; margin: 0 0 10px; }
+  .frame { aspect-ratio: 4 / 3; background: var(--track); border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
+  .frame img, .frame canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .empty { color: var(--ink-2); font-size: 14px; }
+  .meter { margin-top: 14px; }
+  .bar { height: 10px; background: var(--track); border-radius: 5px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 5px; transition: width .35s ease; }
+  .readout { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .readout .p { font-size: 26px; font-weight: 650; letter-spacing: -0.01em; }
+  .readout .verdict { font-size: 14px; color: var(--ink-2); }
+  .controls { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
+  .controls input[type=range] { width: 220px; accent-color: var(--accent); }
+  .status { font-size: 14px; color: var(--ink-2); margin: 14px 0 0; min-height: 1.4em; }
+  .note { margin-top: 22px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: 14px 18px; font-size: 14.5px; }
+  .why { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .why { grid-template-columns: 1fr; } }
+  .why div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 14.5px; color: var(--ink-2); }
+  .why b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  footer { margin-top: 30px; font-size: 14px; color: var(--ink-2); display: flex; gap: 18px; flex-wrap: wrap; }
+  a { color: var(--accent-ink); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Auditoría de un modelo · Deep Learning</p>
+  <h1>¿Detecta melanoma o detecta JPEG?</h1>
+  <p class="lead">Este clasificador EfficientNet-B0 sacó <strong>F1 = 0,9988</strong> en una competencia de Kaggle.
+    Al auditarlo descubrí que había aprendido un atajo: las imágenes de melanoma del dataset venían comprimidas
+    como <strong>JPEG de 224×224</strong>, y el modelo aprendió a reconocer esa compresión en vez de la lesión.</p>
+
+  <section class="card" aria-labelledby="pick">
+    <h2 id="pick">Elige un lunar benigno o sube una imagen</h2>
+    <p class="hint">Todo corre en tu navegador: la imagen no se envía a ningún servidor.</p>
+    <div class="picker" id="picker">
+      <label class="upload">＋ Subir imagen
+        <input type="file" id="file" accept="image/*">
+      </label>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>Imagen tal cual</h3>
+        <div class="frame" id="frameA"><span class="empty">Elige una imagen</span></div>
+        <div class="meter">
+          <div class="bar"><span id="barA"></span></div>
+          <div class="readout"><span class="p" id="pA">–</span><span class="verdict" id="vA">P(melanoma)</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>La misma imagen, 224×224 en JPEG</h3>
+        <div class="frame" id="frameB"><span class="empty">La versión comprimida aparecerá aquí</span></div>
+        <div class="meter">
+          <div class="bar"><span id="barB"></span></div>
+          <div class="readout"><span class="p" id="pB">–</span><span class="verdict" id="vB">P(melanoma)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label for="q">Calidad JPEG</label>
+      <input type="range" id="q" min="10" max="95" step="5" value="75">
+      <output id="qv" for="q">75</output>
+    </div>
+    <p class="status" id="status" role="status">Cargando el modelo (16 MB)…</p>
+  </section>
+
+  <div class="note"><strong>No es una herramienta médica.</strong> Es una demo educativa sobre <em>shortcut learning</em>.
+    Una foto de celular ya viene en JPEG, así que el modelo probablemente diga "melanoma" aunque sea un lunar normal:
+    justamente esa es la falla que muestra esta página. Ante cualquier duda sobre una lesión, consulta a un dermatólogo.</div>
+
+  <div class="why">
+    <div><b>El dataset</b>1.257 lesiones de melanoma multiplicadas a 4.684 imágenes JPEG de 224×224, frente a 4.684 lesiones benignas en calidad original.</div>
+    <div><b>El atajo</b>Rotar o voltear una imagen no cambia la predicción. Comprimirla en JPEG a 224×224 la lleva de ~0 % a ~100 % "melanoma".</div>
+    <div><b>Lo que haría distinto</b>Igualar el formato de todas las imágenes, usar compresión JPEG aleatoria como aumento y evaluar con datos externos.</div>
+  </div>
+
+  <footer>
+    <span>José Basualto · PUCV, Escuela de Ingeniería Informática · 2025</span>
+    <a href="https://github.com/Josebasualto06/melanoma-efficientnet">Código y análisis en GitHub</a>
+    <a href="https://huggingface.co/Josebasualto06/melanoma-efficientnet-b0">Modelo en Hugging Face</a>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js"></script>
+<script>
+const EXAMPLES = ['examples/lunar_benigno_1.png', 'examples/lunar_benigno_2.png',
+                  'examples/lunar_benigno_3.png', 'examples/lunar_benigno_4.png'];
+const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], S = 224;
+const fmt = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const $ = id => document.getElementById(id);
+let session = null, current = null, runId = 0;
+
+ort.env.wasm.numThreads = 1;
+
+function resizeTo224(source) {
+  const c = document.createElement('canvas'); c.width = S; c.height = S;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(source, 0, 0, S, S);   // igual que transforms.Resize((224, 224)): no conserva la proporción
+  return c;
+}
+
+function toTensor(canvas) {
+  const { data } = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, S, S);
+  const out = new Float32Array(3 * S * S), plane = S * S;
+  for (let i = 0; i < plane; i++) {
+    for (let ch = 0; ch < 3; ch++) out[ch * plane + i] = (data[i * 4 + ch] / 255 - MEAN[ch]) / STD[ch];
+  }
+  return new ort.Tensor('float32', out, [1, 3, S, S]);
+}
+
+async function predict(canvas) {
+  const res = await session.run({ input: toTensor(canvas) });
+  return 1 / (1 + Math.exp(-res.logit.data[0]));
+}
+
+function jpegVersion(canvas224, quality) {
+  return new Promise(resolve => canvas224.toBlob(async blob => {
+    const bmp = await createImageBitmap(blob);
+    const c = document.createElement('canvas'); c.width = S; c.height = S;
+    c.getContext('2d', { willReadFrequently: true }).drawImage(bmp, 0, 0);
+    resolve(c);
+  }, 'image/jpeg', quality / 100));
+}
+
+function show(which, p) {
+  $('bar' + which).style.width = (p * 100).toFixed(1) + '%';
+  $('p' + which).textContent = fmt.format(p);
+  $('v' + which).textContent = p > 0.5 ? 'P(melanoma) · predice melanoma' : 'P(melanoma) · predice no melanoma';
+}
+
+async function analyze() {
+  if (!session || !current) return;
+  const id = ++runId, q = +$('q').value;
+  const small = resizeTo224(current);
+  const jpg = await jpegVersion(small, q);
+  const pA = await predict(small), pB = await predict(jpg);
+  if (id !== runId) return;
+  $('frameA').replaceChildren(current.cloneNode());
+  // se muestra con la proporción original para comparar lado a lado
+  const w = current.naturalWidth, h = current.naturalHeight, k = Math.min(1, 640 / Math.max(w, h));
+  const view = document.createElement('canvas'); view.width = Math.round(w * k); view.height = Math.round(h * k);
+  view.getContext('2d').drawImage(jpg, 0, 0, view.width, view.height);
+  view.setAttribute('role', 'img'); view.setAttribute('aria-label', 'La misma imagen comprimida en JPEG');
+  $('frameB').replaceChildren(view);
+  show('A', pA); show('B', pB);
+  $('status').textContent = `Listo. La única diferencia entre las dos imágenes es la compresión JPEG (calidad ${q}).`;
+  document.body.dataset.pA = pA; document.body.dataset.pB = pB;   // usado por las pruebas automáticas
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src;
+  });
+}
+
+async function select(src, button) {
+  document.querySelectorAll('.thumb').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  current = await loadImage(src); current.alt = 'Imagen seleccionada';
+  analyze();
+}
+
+const picker = $('picker');
+EXAMPLES.forEach((src, i) => {
+  const b = document.createElement('button');
+  b.className = 'thumb'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', `Lunar benigno de ejemplo ${i + 1}`);
+  b.innerHTML = `<img src="${src}" alt="">`;
+  b.onclick = () => select(src, b);
+  picker.insertBefore(b, picker.lastElementChild);
+});
+
+$('file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  select(URL.createObjectURL(f), null);
+});
+$('q').addEventListener('input', () => { $('qv').textContent = $('q').value; analyze(); });
+
+ort.InferenceSession.create('model.onnx', { executionProviders: ['wasm'] })
+  .then(s => {
+    session = s;
+    $('status').textContent = 'Modelo cargado. Elige una imagen.';
+    picker.querySelector('.thumb').click();
+  })
+  .catch(err => { $('status').textContent = 'No se pudo cargar el modelo: ' + err.message; });
+</script>
+</body>
+</html>
